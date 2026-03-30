@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>부분취소 계산기</title>
+    <style>
+        label {
+            display: inline-block;
+            width: 150px; 
+        }
+
+        input[type="number"] {
+            width: 200px; 
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 100px; 
+            margin-top: 10px; 
+
+        }
+ 
+}
+
+
+
+
+    </style>
+</head>
+<body>
+<h2>부분취소 계산기</h2>
+   <div class="header-container">
+
+
+</div>
+
+
+<br>
+    <label for="rentPeriod">총 대여기간:</label>
+    <input type="number" id="rentPeriod"><br>
+    <label for="refundTime">환불 시간:</label>
+    <input type="number" id="refundTime"><br>
+    <label for="rentFee">대여료:</label>
+    <input type="number" id="rentFee"><br>
+    <label for="insuranceFee">보험료:</label>
+    <input type="number" id="insuranceFee"><br>
+    <label for="driverInsurance">AXA 운전자 보험:</label>
+    <input type="number" id="driverInsurance"> >> 없을 경우 0 입력 필요<br>
+    <label for="couponDiscount">쿠폰 할인 금액:</label>
+    <input type="number" id="couponDiscount"><br>
+    <button onclick="calculateTotal()">계산하기</button><br>
+<br>
+    <div id="result"></div>
+
+<br>
+<div class="instruction">
+* 각 항목에 맞게 과금/결제 페이지에서 확인하여 입력<br>
+<div class="sub-instruction">
+</div>
+<br>
+* 총 대여기간, 환불 시간은 분 단위로 기입<br>
+ <div class="sub-instruction">
+   &emsp;☞ 예시 : 2시간 → 120 / 30분 → 30 입력
+</div>
+<br>
+* 대여료, 보험료는 최초 예약 시점 기준으로 기입<br>
+ <div class="sub-instruction">
+   &emsp;☞ 앞당기기, 연장한 금액은 포함하지 않음
+</div>
+<br>
+* 최종 계산된 금액에서 1,000원 단위 올림 처리 필수<br>
+ <div class="sub-instruction">
+   &emsp;☞ 예시 : 10,033원 → 11,000원 부분 취소 / 9,150원 → 10,000원 부분 취소 진행
+</div>
+</div>
+
+
+    <script>
+        function calculateTotal() {
+            const rentPeriod = parseFloat(document.getElementById('rentPeriod').value);
+            const refundTime = parseFloat(document.getElementById('refundTime').value);
+            const rentFee = parseFloat(document.getElementById('rentFee').value);
+            const insuranceFee = parseFloat(document.getElementById('insuranceFee').value);
+            const driverInsurance = parseFloat(document.getElementById('driverInsurance').value);
+            const couponDiscount = parseFloat(document.getElementById('couponDiscount').value);
+
+            
+            const result = ((rentFee + insuranceFee + driverInsurance - couponDiscount) / rentPeriod) * refundTime;
+
+            
+            document.getElementById('result').innerText = `환불 금액: ${result}`;
+        }
+    </script>
+</body>
+</html>
